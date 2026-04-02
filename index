@@ -1,1 +1,258 @@
-<!-- Notes -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Homepage</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937, #0f172a);
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .top-banner {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      overflow: hidden;
+      border-bottom: 4px solid #ef4444;
+    }
+
+    .top-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.6);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.55));
+    }
+
+    .banner-overlay h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.45);
+    }
+
+    .banner-overlay p {
+      font-size: 1.1rem;
+      color: #e5e7eb;
+      max-width: 700px;
+    }
+
+    nav {
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 20px;
+    }
+
+    .nav-container a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.25s ease;
+      font-weight: bold;
+    }
+
+    .nav-container a:hover {
+      background: #ef4444;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.35);
+    }
+
+    .main-content {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+      color: #fca5a5;
+    }
+
+    .card p,
+    .card li {
+      color: #e5e7eb;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .announcement-box {
+      margin-top: 18px;
+      padding: 18px;
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 4px solid #ef4444;
+      border-radius: 14px;
+    }
+
+    .announcement-box + .announcement-box {
+      margin-top: 14px;
+    }
+
+    .quick-links ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .quick-links a {
+      display: block;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255,255,255,0.06);
+      padding: 14px 16px;
+      border-radius: 14px;
+      transition: 0.25s ease;
+    }
+
+    .quick-links a:hover {
+      background: rgba(239, 68, 68, 0.2);
+      transform: translateX(4px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 32px;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .banner-overlay h1 {
+        font-size: 2.2rem;
+      }
+
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-banner {
+        height: 240px;
+      }
+
+      .nav-container {
+        flex-direction: column;
+      }
+
+      .nav-container a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .banner-overlay h1 {
+        font-size: 1.8rem;
+      }
+
+      .banner-overlay p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <!-- Replace image.jpg with your own photo file -->
+    <img src="image.jpg" alt="Department Banner Photo" />
+    <div class="banner-overlay">
+      <h1>Your Department Name</h1>
+      <p>Serving the community with dedication, pride, and professionalism.</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#about">About Us</a>
+      <a href="#call-volumes">Call Volumes</a>
+      <a href="#donate">Donate</a>
+      <a href="#login">Member Login</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <section class="card">
+      <h2>Announcements & Updates</h2>
+      <p>
+        This section can be used for announcements, upcoming events, training notices,
+        department news, community messages, or anything else you want visitors to see.
+      </p>
+
+      <div class="announcement-box">
+        <strong>Example Announcement:</strong>
+        <p>Monthly department meeting will be held on April 15 at 7:00 PM in the station classroom.</p>
+      </div>
+
+      <div class="announcement-box">
+        <strong>Example Update:</strong>
+        <p>Community open house scheduled for next month. More information will be posted soon.</p>
+      </div>
+    </section>
+
+    <aside class="card quick-links">
+      <h2>Quick Access</h2>
+      <ul>
+        <li><a href="#about">Learn About Our Department</a></li>
+        <li><a href="#call-volumes">View Call Volume Info</a></li>
+        <li><a href="#donate">Support Us</a></li>
+        <li><a href="#login">Member Login Portal</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Your Department Name. All rights reserved.</p>
+  </footer>
+</body>
+</html>
